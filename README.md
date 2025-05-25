@@ -17,3 +17,4 @@ Due to the lack of large-scale datasets, I used the MNIST dataset of handwritten
 Since these are generative models I was able to generate combinations of numbers such as mixtures between 5 and 9 without the model ever having seen such an image.
 
 blubl
+dub
