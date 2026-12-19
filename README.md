@@ -8,6 +8,30 @@ The idea for this project was to develop an image generator, inspired by well-kn
 I used Generative Adversarial Networks (GANs) and Conditional Variational Autoencoders (CVAEs). GANs use an adversarial framework where a generator and a discriminator compete to produce images and recognize images. In contrast, CVAEs rely on a bottle neck architecture and reconstruction based loss with a standardized latent vector in the middle.
 
 I also wanted to experiment with both Tensorflow/Keras and PyTorch so I used them for the GAN and CVAE respectively.
+## Project Structure
+
+```
+├── notebooks/
+│   └── image_generator.ipynb   # Trains all models and visualizes the results
+├── src/digit_generator/
+│   ├── autoencoder/            # Autoencoders (PyTorch)
+│   ├── gan/                    # GAN (TensorFlow/Keras)
+│   └── visualization.py        # Shared plotting helpers
+├── tests/
+└── pyproject.toml
+```
+
+Both model packages contain the same modules: `config`, `data`, `models`, `training` and `generation`.
+
+## Getting Started
+
+```bash
+pip install -e ".[dev]"
+jupyter notebook notebooks/image_generator.ipynb
+```
+
+The MNIST dataset is downloaded automatically on the first run. Run the tests with `pytest`.
+
 ## Dataset
 
 Due to the lack of large-scale datasets, I used the MNIST dataset of handwritten digits. The MNIST dataset is well suited for this purpose because it provides a standardized collection of grayscale images of handwritten numbers representing labeled numbers from 0 to 9.
