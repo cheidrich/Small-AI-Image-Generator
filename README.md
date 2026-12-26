@@ -40,16 +40,20 @@ Due to the lack of large-scale datasets, I used the MNIST dataset of handwritten
 
 Since these are generative models I was able to generate combinations of numbers such as mixtures between 5 and 9 without the model ever having seen such an image.
 
-blubl
-dub
-didub
-dida
-dam
-du
-shiii
-idu
-dub
+## Results
 
+### GAN: from noise to digits
 
-blabla
-dubdb
+The generator starts with pure noise. Within a few thousand training steps it learns the typical shape of a digit, and by the end it draws recognizable, varied handwritten numbers.
+
+![GAN training progress](docs/images/gan_training_progress.png)
+
+Samples from the trained generator:
+
+<img src="docs/images/gan_samples.png" alt="GAN samples" width="360">
+
+### Autoencoder: one latent dimension per digit
+
+Because each latent dimension is trained to represent one digit, activating a single dimension makes the decoder draw that digit on demand.
+
+![Autoencoder digits](docs/images/autoencoder_digits.png)
